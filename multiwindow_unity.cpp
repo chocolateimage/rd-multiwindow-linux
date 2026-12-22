@@ -211,6 +211,11 @@ workspace.windowAdded.connect((win) => {
         win.skipTaskbar = true;
         win.keepAbove = true;
         win.noBorder = noBorder; // "The decision whether a window has a border or not belongs to the window manager." But Rhythm Doctor says otherwise.
+        if (msg[1] <= -4900) {
+            win.opacity = 0;
+        } else {
+            win.opacity = 1;
+        }
         if (win.active) {
             workspace.activeWindow = mainWindow;
         }
@@ -786,6 +791,7 @@ void CustomWindow::updateThings() {
 
     if ((waylandType == WaylandType::KDE || waylandType == WaylandType::Hyprland) && !isVisible) {
         finalY = -5000; // Just put the window far away in Wayland, do not bother with actual opacity.
+        finalDecorations = false;
     }
 
     // testLabel->setText(QString("Position: %1, %2\nSize: %3 x %4").arg(QString::number(targetX),
